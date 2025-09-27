@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+  <meta charset="UTF-8">
+  <title>ربات رزرو نوبت پزشکی</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: "Vazirmatn", sans-serif;
+      background: linear-gradient(135deg, #e0f2f1, #ffffff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 400px;
+      animation: fadeIn 1s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    h2 {
+      text-align: center;
+      color: #00796b;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+    button {
+      background-color: #00796b;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background-color: #004d40;
+    }
+    .hidden {
+      display: none;
+    }
+    .message {
+      text-align: center;
+      color: green;
+      margin-top: 10px;
+    }
+    .hospital-img {
+      width: 80px;
+      display: block;
+      margin: 0 auto 15px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="login-section">
+  <img src="https://cdn-icons-png.flaticon.com/512/2761/2761063.png" class="hospital-img" alt="پزشکی">
+  <h2>ورود به ربات نوبت‌گیری</h2>
+  <input type="text" id="fullName" placeholder="نام و نام خانوادگی">
+  <input type="text" id="phoneNumber" placeholder="شماره موبایل (مثلا 09123456789)">
+  <button onclick="sendFakeSMS()">ارسال کد تایید</button>
+</div>
+
+<div class="container hidden" id="verify-section">
+  <h2>تایید شماره موبایل</h2>
+  <p id="sentCode" style="text-align:center; font-weight:bold;"></p>
+  <input type="text" id="verifyCode" placeholder="کد تایید">
+  <button onclick="verify()">تایید</button>
+</div>
+
+<div class="container hidden" id="booking-section">
+  <h2>رزرو نوبت</h2>
+  <select id="doctor">
+    <option value="">انتخاب پزشک</option>
+    <option value="دکتر محمدی">دکتر محمدی</option>
+    <option value="دکتر رضایی">دکتر رضایی</option>
+    <option value="دکتر کریمی">دکتر کریمی</option>
+    <option value="دکتر جواد مسعودی">دکتر جواد مسعودی</option>
+  </select>
+  <input type="date" id="date">
+  <input type="time" id="time">
+  <button onclick="book()">تایید رزرو</button>
+  <div class="message" id="resultMessage"></div>
+</div>
+
+<script>
+let generatedCode = "";
+
+function sendFakeSMS() {
+  const name = document.getElementById('fullName').value.trim();
+  const phone = document.getElementById('phoneNumber').value.trim();
+
+  if (!name || !phone.match(/^09\d{9}$/)) {
+    alert("لطفاً نام کامل و شماره موبایل معتبر وارد کنید.");
+    return;
+  }
+
+  generatedCode = Math.floor(1000 + Math.random() * 9000);
+  document.getElementById('sentCode').innerText = `کد ارسال شده: ${generatedCode}`;
+  document.getElementById('login-section').classList.add('hidden');
+  document.getElementById('verify-section').classList.remove('hidden');
+}
+
+function verify() {
+  const code = document.getElementById('verifyCode').value.trim();
+  if (code == generatedCode) {
+    document.getElementById('verify-section').classList.add('hidden');
+    document.getElementById('booking-section').classList.remove('hidden');
+  } else {
+    alert("کد تایید اشتباه است.");
+  }
+}
+
+function book() {
+  const doctor = document.getElementById('doctor').value;
+  const date = document.getElementById('date').value;
+  const time = document.getElementById('time').value;
+
+  if (!doctor || !date || !time) {
+    alert("لطفاً تمام اطلاعات را کامل کنید.");
+    return;
+  }
+
+  document.getElementById('resultMessage').innerText = `نوبت شما با ${doctor} در تاریخ ${date} ساعت ${time} رزرو شد! ✅`;
+}
+</script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="fa">
+<head>
